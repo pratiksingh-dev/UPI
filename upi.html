@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Fintech — User Pain Point Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090e;
+    --surface: #0f0f17;
+    --surface2: #16161f;
+    --surface3: #1c1c28;
+    --border: #252535;
+    --border2: #31314a;
+    --red: #ff4458;
+    --amber: #f5a623;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --green: #34d399;
+    --text: #e2e2f0;
+    --text2: #9090b8;
+    --text3: #55557a;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+    --serif: 'Instrument Serif', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 56px 52px 44px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 300px at 80% 0%, rgba(255,68,88,0.055) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 200px at 10% 100%, rgba(96,165,250,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .header-label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--red);
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .header-desc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 14px;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+  .header-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+  }
+  .header-note::before { content: '⚠'; font-size: 12px; }
+
+  /* ── NAV ── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,9,14,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 52px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text2); }
+  .nav-btn.active {
+    color: var(--text);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── MAIN ── */
+  .main { padding: 40px 52px 80px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── OVERVIEW GRID ── */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .app-tile {
+    background: var(--surface);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+  }
+  .app-tile:hover { background: var(--surface2); }
+  .app-tile.active { background: var(--surface3); }
+  .app-tile-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .app-tile-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .cat-pill {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(255,68,88,0.1);
+    color: var(--red);
+    border: 1px solid rgba(255,68,88,0.2);
+  }
+  .cat-pill.amber {
+    background: rgba(245,166,35,0.08);
+    color: var(--amber);
+    border-color: rgba(245,166,35,0.2);
+  }
+  .cat-pill.blue {
+    background: rgba(96,165,250,0.08);
+    color: var(--blue);
+    border-color: rgba(96,165,250,0.2);
+  }
+  .tile-active-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s;
+  }
+  .app-tile.active .tile-active-bar { transform: scaleX(1); }
+
+  /* ── GLOBAL PAIN ── */
+  .global-section { margin-bottom: 52px; }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 820px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 22px;
+    transition: border-color 0.15s;
+  }
+  .pain-card:hover { border-color: var(--border2); }
+  .pain-card-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .pain-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .pain-card-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text2);
+  }
+  .pain-card-body strong { color: var(--amber); font-weight: 500; }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel { display: none; }
+  .detail-panel.visible { display: block; }
+
+  .app-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .app-header-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .app-header-left p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.04em;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+  .app-category-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .tag-red { background: rgba(255,68,88,0.12); color: var(--red); border: 1px solid rgba(255,68,88,0.25); }
+  .tag-amber { background: rgba(245,166,35,0.1); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+  .tag-blue { background: rgba(96,165,250,0.1); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+  .tag-teal { background: rgba(45,212,191,0.08); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
+  .tag-purple { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+
+  /* Pain point list */
+  .pain-list {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+  .pain-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .pain-item:first-child { border-top: 1px solid var(--border); }
+  .pain-idx {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 22px;
+    padding-top: 3px;
+    letter-spacing: 0.06em;
+  }
+  .pain-content {}
+  .pain-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  .pain-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text2);
+  }
+  .pain-desc strong { color: var(--amber); font-weight: 500; }
+  .pain-quote {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-left: 2px solid var(--border2);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.6;
+    font-style: italic;
+    background: rgba(255,255,255,0.015);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Insights */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 720px) { .insights-grid { grid-template-columns: 1fr; } }
+  .insight-card {
+    background: rgba(45,212,191,0.03);
+    border: 1px solid rgba(45,212,191,0.12);
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text2);
+  }
+  .insight-card::before {
+    content: '→';
+    display: block;
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .insight-card strong { color: var(--teal); font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .header { padding: 36px 20px 30px; }
+    .nav-bar { padding: 0 20px; }
+    .main { padding: 28px 20px 60px; }
+  }
+
+  /* ── HIDDEN ── */
+  #view-overview { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Play Store Intelligence · India Fintech · 2025</div>
+  <h1>What Users Are<br><em>Really Saying</em></h1>
+  <p class="header-desc">
+    Qualitative pain point analysis across 10 Indian fintech apps — CRED, Google Pay, MobiKwik, MoneyView, Navi, POP UPI, Paytm, PhonePe, Slice, SuperMoney.<br>
+    Based on scraped Google Play Store reviews.
+  </p>
+  <div class="header-note">
+    Quantitative data omitted — sample size per app is not representative of full install base. Analysis is qualitative.
+  </div>
+</div>
+
+<div class="nav-bar" id="nav-bar">
+  <button class="nav-btn active" onclick="showView('overview')">Overview</button>
+  <button class="nav-btn" onclick="showView('CRED')">CRED</button>
+  <button class="nav-btn" onclick="showView('GooglePay')">Google Pay</button>
+  <button class="nav-btn" onclick="showView('Mobikwik')">MobiKwik</button>
+  <button class="nav-btn" onclick="showView('MoneyView')">MoneyView</button>
+  <button class="nav-btn" onclick="showView('Navi')">Navi</button>
+  <button class="nav-btn" onclick="showView('POPUPI')">POP UPI</button>
+  <button class="nav-btn" onclick="showView('Paytm')">Paytm</button>
+  <button class="nav-btn" onclick="showView('PhonePe')">PhonePe</button>
+  <button class="nav-btn" onclick="showView('Slice')">Slice</button>
+  <button class="nav-btn" onclick="showView('SuperMoney')">SuperMoney</button>
+</div>
+
+<div class="main">
+
+<!-- ── OVERVIEW ── -->
+<div id="view-overview">
+  <div class="section-label">All Apps — Quick Reference</div>
+  <div class="app-grid" id="app-grid"></div>
+
+  <div class="global-section">
+    <div class="section-label">Cross-App Pain Points — What Cuts Across All 10</div>
+    <div class="pain-grid">
+
+      <div class="pain-card">
+        <div class="pain-card-num">01</div>
+        <div class="pain-card-title">Money deducted, transaction "failed" — and no cancel button</div>
+        <div class="pain-card-body">The most visceral frustration across every app. A payment shows <strong>failed or stuck in "processing"</strong>, but the bank account is already debited. Users then manually pay the merchant a second time. Days later, the original transaction completes — and the money is gone twice. <strong>No UPI app offers a transaction cancel option</strong>, but the apps that resolve it fastest lose fewer users.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">02</div>
+        <div class="pain-card-title">Customer support that doesn't exist in any real sense</div>
+        <div class="pain-card-body">Every app in this set either has <strong>no call centre, only a chatbot with scripted replies</strong>, or an IVR that never routes to a human. When real money is at risk — a missing refund, a stuck loan, a blocked account — users have nowhere to go. Complaint tickets are auto-closed. <strong>Emails go unanswered for weeks.</strong> This is the most consistent trust-destroyer across the category.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">03</div>
+        <div class="pain-card-title">Rewards and cashback designed to look bigger than they are</div>
+        <div class="pain-card-body">Apps promise "up to ₹500 cashback" or "2% on every payment" — and deliver <strong>₹1, 30 paise, or nothing at all</strong>. When users investigate, they find coins that can only be spent on overpriced in-app catalogues, minimum redemption thresholds that keep moving up, and products <strong>cheaper on Amazon without any coins</strong>. Users don't just feel disappointed — they feel actively deceived.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">04</div>
+        <div class="pain-card-title">Performance degrades sharply after updates</div>
+        <div class="pain-card-body">The pattern is consistent: an app works well, a major update rolls out, and suddenly it <strong>crashes on load, hangs at the payment screen, or shows perpetual spinners</strong>. Users say "I've been with this app for years and now it's unusable." The reviews carry real emotional weight — <strong>betrayal of earned trust</strong> reads differently from first-time complaints.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">05</div>
+        <div class="pain-card-title">No way to close, delete, or exit the product</div>
+        <div class="pain-card-body">Across CRED, Slice, Paytm, MobiKwik, and others — users who want to <strong>deactivate their account find no visible option</strong>. When they email to request deletion, responses stall or never come. Several users cite DPDPA / privacy law concerns. The inability to leave a product is itself driving angry reviews — and may represent <strong>regulatory exposure</strong> for these companies.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">06</div>
+        <div class="pain-card-title">Invasive permission requests with no clear justification</div>
+        <div class="pain-card-body">Multiple apps (Navi, Slice, CRED, SuperMoney) require <strong>contacts, SMS, microphone, and location access</strong> for features that clearly don't need them — or block the app entirely if denied. Users are increasingly privacy-aware and call these out explicitly. Several mention the timing: <strong>"Right after I signed up with CRED, I started getting credit card spam calls."</strong></div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">07</div>
+        <div class="pain-card-title">CIBIL score damaged through no fault of the user</div>
+        <div class="pain-card-body">Loan apps (Slice, MoneyView, Navi, MobiKwik) cause credit score damage when <strong>their own systems fail</strong> — auto-debit not triggering, repayment portal crashing around due dates, double deduction, or marking a loan as overdue after manual payment. Users who maintained perfect repayment records are penalised <strong>because the app stopped working when it mattered most</strong>.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-num">08</div>
+        <div class="pain-card-title">Features quietly removed or changed without notice</div>
+        <div class="pain-card-body">The specific pattern: a feature is the reason a user chose the app, it disappears or gets monetised, and <strong>no communication goes out</strong>. Slice removing interest-free instalments. CRED changing its rewards model. PhonePe killing cashback. Paytm reducing wallet utility. Users feel the contract was <strong>changed after they were already locked in</strong> — and this betrayal is more damaging than a feature never having existed at all.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── APP DETAIL PANELS ── -->
+<div id="app-panels"></div>
+
+</div>
+
+<script>
+const APPS = {
+  CRED: {
+    label: 'CRED',
+    tagline: 'Bill payment & rewards platform for credit card users',
+    categories: ['Bill Payments', 'Rewards / Commerce'],
+    tags: [
+      { text: 'Rewards Deception', cls: 'tag-red' },
+      { text: 'Support Void', cls: 'tag-red' },
+      { text: 'Privacy', cls: 'tag-amber' },
+      { text: 'Commerce Failures', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'Rewards Scam', cls: '' },
+      { text: 'No Support', cls: '' },
+      { text: 'Email Access', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'CRED Coins are structurally worthless — and users have done the math',
+        body: 'Users have started price-checking items in the CRED store on Amazon and Flipkart. The result: <strong>CRED store prices are consistently higher than open market</strong>, even after applying coins. One user paid ₹22,000 in bills and earned ₹3 in usable rewards. Another has "1,03,00,000 CRED points lying idle." The coins feel like a loyalty trap, not a loyalty reward.',
+        quote: '"I have more than 1 crore Cred points which are lying idle, and I do not know what to do with them. Their items are more expensive on CRED than on Amazon."'
+      },
+      {
+        title: 'Payments succeed on CRED\'s screen but never reach the credit card bank',
+        body: 'Multiple users report the same sequence: <strong>payment marked successful, money debited, but credit card bank shows amount never received</strong>. Due date passes, late fees and interest accrue, and the user has to pay again from a different source. With no human support to escalate to, users are stuck between two parties pointing at each other.',
+        quote: '"The transaction was marked Successful and funds were immediately debited. However, these funds were never settled with my credit card bank. I got charged late fees."'
+      },
+      {
+        title: 'CRED requests full email inbox access — users find this alarming',
+        body: 'The app asks for <strong>read access to the user\'s full Gmail inbox</strong> to detect credit card statements. Many users find this far beyond what\'s needed and refuse — citing that CRED can then see every email they receive. Several explicitly say this is the reason they\'re uninstalling. The feature has no opt-in or permission scoping visible to users.',
+        quote: '"It asks access to email account which is very risky. They know what I have purchased and when — at very low benefit in return."'
+      },
+      {
+        title: 'Account deletion takes weeks and silently fails',
+        body: 'Users who want to leave CRED request account deletion and are told it takes 5–7 days. Three weeks later, nothing has happened. Some get a call asking to reconsider. Others simply stop receiving confirmation. <strong>The account persists, and so does data retention</strong> — which users increasingly cite as a DPDPA concern.',
+        quote: '"I deleted the account 18 days ago. Still they are saying it will take 24–48 hours. This is clearly to keep your data."'
+      },
+      {
+        title: 'CRED Store commerce is broken — wrong items, no returns, no invoices',
+        body: 'Users who order physical products from CRED Store report <strong>long delays, wrong items sent, no cancellation window, and an invoice that takes two weeks to arrive by email</strong>. The return process requires written requests to a support team that never responds. One user reports an item ordered in October still undelivered in November after five delivery date changes.',
+        quote: '"I was told my return request was approved but no one has come to pick it up. I have to write, then wait, then write again. It takes more patience than my credit limit."'
+      },
+      {
+        title: 'The reward animation loop adds 7–8 seconds to every coin reveal',
+        body: 'Even users who rate CRED positively flag this: the coin-reveal animation — boxes lighting up, jumping, exploding, spinning — takes 7–8 seconds every single time, and cannot be skipped. <strong>The joy of the reward is completely eroded before the reward is shown.</strong> This comes up repeatedly from power users who engage with rewards daily.',
+        quote: '"We press the box, it lights up, jumps, opens, throws colours — then the reward is shown. The joy of winning a rupee is gone before pressing next."'
+      },
+      {
+        title: 'Faulty bill calculations — users charged for services twice',
+        body: 'A subset of users report <strong>duplicate charges appearing on Netflix or other subscription bills</strong> routed through CRED. When raised with support, the response is "we\'ll fix it," but the next month the same issue repeats. Users who rely on CRED for auto-bill management discover the error only when their bank statement doesn\'t match.',
+        quote: '"Every month this app charges me for Netflix twice. I told them last month. Same mistake again. I used to pay the bill without calculating. I now can\'t trust you with it."'
+      },
+    ],
+    insights: [
+      'The core CRED bill-payment experience works — <strong>and that\'s the only thing keeping users from leaving</strong>. Everything else (store, coins, rewards) generates resentment.',
+      'Users who calculate coin-to-market-price equivalence become angry ambassadors for competitor apps. This is viral negative word-of-mouth at scale.',
+      '<strong>Full Gmail inbox access is a hard blocker for a growing segment</strong> of privacy-aware users who would otherwise use the app.',
+      'When a failed payment causes a user to miss their credit card due date, the downstream cost — interest, late fees, CIBIL impact — converts them from a promoter to a vocal detractor immediately.',
+      'The store\'s broken commerce experience is damaging the trust users had in the bill-payment core. <strong>One bad store order can end a user\'s relationship with CRED entirely</strong>.'
+    ]
+  },
+
+  GooglePay: {
+    label: 'Google Pay',
+    tagline: 'UPI payments & tap-to-pay platform from Google',
+    categories: ['UPI Payments', 'Tap & Pay'],
+    tags: [
+      { text: 'Transaction Failures', cls: 'tag-red' },
+      { text: 'Performance Regression', cls: 'tag-red' },
+      { text: 'Refund Delays', cls: 'tag-amber' },
+      { text: 'Broken Features', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'Txn Failures', cls: '' },
+      { text: 'App Crashes', cls: '' },
+      { text: 'No Refund', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Payment success is now the exception, not the rule — users quantify it',
+        body: 'Multiple reviews independently estimate <strong>success rates between 40–60% on attempted transactions</strong>. Users who relied on GPay for years now describe it as unusable at point-of-sale — the app stalls on the loading screen, the merchant grows impatient, the user pays by card, and hours later the GPay transaction silently completes. The pattern of pay-twice-then-chase-refund is destroying real financial trust.',
+        quote: '"A payment app that fails to make payment 9/10 times. Embarrassed in front of friends and shopkeepers throughout the city."'
+      },
+      {
+        title: 'The Flutter rebuild is specifically blamed for the performance drop',
+        body: 'Technically informed users explicitly identify the Flutter-based UI overhaul as when GPay became sluggish. Scrolling is jittery, app launch takes multiple seconds, switching networks causes crashes, and ANR errors ("App Not Responding") occur during payments. <strong>Even on flagship devices — Pixel phones, high-end Samsungs</strong> — the experience is noticeably slower than it was on the previous native stack.',
+        quote: '"It\'s been over 4 years since the Flutter version was released, yet the app still feels very sluggish and jittery even on a flagship phone."'
+      },
+      {
+        title: 'Refund disputes drag on for 20–30 days with automated stonewalling',
+        body: 'The standard GPay response to a stuck refund: wait 3–5 days, then raise a dispute, wait 48 hours, submit bank statements, wait again. Users report this cycle running for <strong>30+ days with no escalation path</strong>. Support emails receive bot replies asking for the same screenshots already submitted. Several users lose high-value purchases — ₹63,000 for a laptop, a flight refund stuck for months — with no outcome.',
+        quote: '"I submitted my bank statements several times. Customer service keeps repeating the same requests. This is highly unprofessional. Would have rated 0 if I could."'
+      },
+      {
+        title: 'QR scanner stopped working after a specific update and was never fixed',
+        body: 'After one update, <strong>the QR scanner began throwing errors on any secondary action</strong> (turning on flash, scanning from a gallery image). The in-app support links users to an FAQ about internet connectivity — which is not the issue. The core payment method for small shops is broken, and the fix for many users is to uninstall and reinstall, which doesn\'t always work.',
+        quote: '"QR scanner no longer works. Clicking on anything in the QR scanner section gives an error. My bank app\'s QR scanner works just fine — same instant."'
+      },
+      {
+        title: 'UPI Lite reactive prompt can\'t be dismissed and locks users out',
+        body: '<strong>A persistent "Activate UPI Lite" banner appears repeatedly</strong>, cannot be permanently dismissed, and in some cases blocks access to linked bank accounts. Users who contact support receive instructions for how to activate UPI Lite — not how to remove the prompt. The support team appears to be working from a script that doesn\'t account for this specific bug.',
+        quote: '"My auto-pay is showing as pending but the amount is getting debited every month. I can\'t accept or decline it. There is no option to raise this as an issue."'
+      },
+      {
+        title: 'Referral rewards claimed by app but never paid out',
+        body: 'Users who invite friends and complete referral requirements report being marked "Ineligible for referral offer" with no explanation. <strong>Support gives automated responses</strong>. When users push further, they\'re told to wait — but the reward window expires. This reads to users as a deliberate dark pattern: use the referral to grow the user base, then find reasons not to pay.',
+        quote: '"My friend followed the process, but the app marked them as Ineligible for referral offer for no valid reason. Don\'t invite people here — they will just find an excuse."'
+      },
+    ],
+    insights: [
+      '"It used to be my go-to app" is GPay\'s most common review opener. <strong>The emotional anchor of past reliability makes current failures feel like a personal betrayal.</strong>',
+      'Getting stranded at a billing counter with a failing payment — while a queue forms behind you — is the highest-stakes UX failure a payment app can create. Users remember it.',
+      'The absence of a transaction cancel option is a structural problem GPay shares with all UPI apps, but <strong>GPay\'s already-declining payment success rate makes it more acute.</strong>',
+      'Users mention switching to PhonePe or Paytm mid-frustration — then discovering those apps have the same problems. The first app to solve pending-transaction visibility will win this cohort.',
+      '<strong>High-value failed transactions create disproportionate damage.</strong> A ₹63,000 laptop purchase failing and sticking is not the same as a ₹50 recharge failing.'
+    ]
+  },
+
+  Mobikwik: {
+    label: 'MobiKwik',
+    tagline: 'Digital wallet, UPI, and buy-now-pay-later platform',
+    categories: ['Wallet', 'UPI', 'ZIP Credit'],
+    tags: [
+      { text: 'Payment Confusion', cls: 'tag-red' },
+      { text: 'ZIP Abuse', cls: 'tag-red' },
+      { text: 'Investment Fraud Concern', cls: 'tag-amber' },
+      { text: 'Hidden Charges', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'Txn Chaos', cls: '' },
+      { text: 'ZIP Trap', cls: '' },
+      { text: 'Investment Lock', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Transaction status is inverted — "success" means failed, "failed" means success',
+        body: 'Multiple users describe the same surreal pattern: the app shows <strong>"Payment Failed" when the bill was actually paid</strong>, and shows "Success" when the money never reached the merchant. Users don\'t know whether to pay again, and many pay twice — waiting weeks for a refund from a support team that doesn\'t respond. This is the most fundamental possible trust failure for a payment product.',
+        quote: '"They show payment successful but actually it failed. And the other time it shows failed but the bill is paid. You have to keep guessing what happened to your money."'
+      },
+      {
+        title: 'ZIP credit limits silently reset to zero with no explanation',
+        body: 'Users who relied on their ZIP (buy-now-pay-later) limit for bill payments find it <strong>zeroed out without notification, email, or SMS</strong>. When they call support, they\'re told it\'s a "technical issue being worked on." The issue persists for 2–4 months. ZIP is MobiKwik\'s differentiated product — breaking it silently and offering no timeline is seen as a slow exit from a commitment.',
+        quote: '"They decreased my ZIP balance from ₹36,000 to 0 without any reason. I\'m not able to understand why. It happened many times. They don\'t tell you why."'
+      },
+      {
+        title: 'ZIP activation fee charged without user consent — and can\'t be waived',
+        body: 'Multiple users describe initiating a standard transaction — a recharge or postpaid bill — and <strong>MobiKwik silently routes the payment through ZIP</strong> (their credit line), triggering a ₹99 or ₹399 activation fee they never agreed to. No payment method selector appears. When users contact support to dispute, they\'re told the fee is valid because the service was "used."',
+        quote: '"I recharged my phone and without giving me payment method options, it pulled the amount from ZIP. Now I have to pay a ₹99 activation fee for a service I didn\'t ask for."'
+      },
+      {
+        title: 'Flexi investment product terms changed unilaterally — money locked without notice',
+        body: 'Users who invested in MobiKwik\'s Flexi (flexible withdrawal) product found the rules changed: <strong>withdrawal cap dropped to 10%, and the product was converted to EMI-based repayment</strong> without consent or notice. Users who needed emergency liquidity discovered their money was inaccessible. Reviews here carry specific regulatory alarm — "investigate before registering with such a platform."',
+        quote: '"I invested for 3 months with flexible withdrawals. Without proper information they changed the policy so only 10% withdrawal is possible. Don\'t fall into this trap."'
+      },
+      {
+        title: 'Supercash: earn crores, spend thousands — the math is deliberately broken',
+        body: 'MobiKwik\'s Supercash rewards program allows users to <strong>earn theoretically large amounts — but caps usage at ₹1,000 per month, with a 3-month expiry</strong>. Even users with ₹1+ lakh in Supercash can access almost none of it. The marketing says "earn lakhs in Super Cash" — the product reality is a trickle.',
+        quote: '"They advertise earning lakhs of Super Cash. But we can use only ₹1,000, and it expires in 3 months. What\'s the use of earning a lakh and letting it expire?"'
+      },
+      {
+        title: 'App blocks users who have USB Debugging enabled on their phone',
+        body: 'MobiKwik requires users to <strong>disable Android USB Debugging to use the app</strong>. For developers, IT professionals, or power users, this is a hard dealbreaker — USB Debugging is used for work and device management. Unlike a warning that allows dismissal, the app blocks entirely. The security rationale, if any, is never explained.',
+        quote: '"Forcing me to disable USB Debugging is an absolute dealbreaker. I know the risks. A warning is fine, but blocking the entire app is unacceptable. Until you add an opt-out, I\'m done."'
+      },
+    ],
+    insights: [
+      '<strong>MobiKwik\'s transaction status inversion is uniquely dangerous</strong> — it\'s not just a bug, it\'s a feature that actively misleads users into thinking they\'re safe when they aren\'t.',
+      'The Flexi investment product controversy introduces regulatory language into reviews — "investigate," "report," "complain to RBI" — that signals the issue has crossed from UX frustration into legal territory.',
+      '<strong>Routing payments through ZIP without consent is a dark pattern</strong> that creates real financial harm. Users who can\'t afford the activation fee are stuck.',
+      'Reviews comparing MobiKwik unfavourably to CRED for bill payments — CRED\'s most criticised competitor — show how far MobiKwik\'s core reputation has fallen.',
+      'The Supercash cap is so detached from the marketing promise that it actively damages trust in the brand name itself. Users share this externally as a warning.'
+    ]
+  },
+
+  MoneyView: {
+    label: 'MoneyView',
+    tagline: 'Personal loan and credit product app',
+    categories: ['Personal Loans', 'EMI', 'Credit Line'],
+    tags: [
+      { text: 'Loan Disbursement Failures', cls: 'tag-red' },
+      { text: 'CIBIL Score Damage', cls: 'tag-red' },
+      { text: 'Hidden Rates', cls: 'tag-amber' },
+      { text: 'Email-Only Support', cls: 'tag-blue' },
+    ],
+    tileCats: [
+      { text: 'Loan Never Arrives', cls: '' },
+      { text: 'CIBIL Damage', cls: '' },
+      { text: 'Hidden Fees', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Loan approved, NACH set up, money never credited — interest clock starts anyway',
+        body: 'Users complete the entire loan application, verify their bank account, sign the agreement, set up the e-mandate — <strong>and then wait days or weeks for the disbursement that never comes</strong>. The outstanding loan shows on the app. Interest accrues. EMI dates activate. But the loan amount never appears in the bank. Support via email takes days. This is MoneyView\'s most financially dangerous failure.',
+        quote: '"My loan is disbursed on the same day — but not credited in my bank account yet (18 days). I send emails, some go unanswered. They\'re demanding repayment for money I haven\'t received."'
+      },
+      {
+        title: 'Auto-debit triggers after manual payment — same EMI charged twice',
+        body: 'Users who manually pay their EMI find the <strong>auto-debit also fires on the due date</strong>, resulting in the same EMI charged twice. When they email to dispute, support is slow. Phone support routes to an IVR that never connects to a human. The duplicate amount either takes weeks to refund or is simply never returned. Users who try 50+ times to reach support describe the experience as deliberately evasive.',
+        quote: '"My emi was due on 5th July. I paid manually. Then emi was auto-debited. Same emi paid twice. I\'ve tried calling customer care more than 50 times — there is no option to connect to an executive."'
+      },
+      {
+        title: 'Foreclosure option exists in theory but fails every time in practice',
+        body: 'MoneyView requires users to pay a minimum number of EMIs before foreclosure becomes available. Users who reach that threshold and try to close the loan early <strong>are met with an error every single time</strong>. The foreclosure button exists on-screen, but the transaction never processes. Support says "wait" — and the interest meter keeps running.',
+        quote: '"After paying 12 months EMIs, the foreclosure option should activate. It has. But every time I try to foreclose, it gives me an error. I\'ve been trying for a week. They don\'t respond."'
+      },
+      {
+        title: '36% interest + 7% processing fee — disclosed only after disbursement',
+        body: 'The app shows pre-approved offers prominently, the application flow feels quick, and the agreement is presented at the end. Multiple users report <strong>discovering the actual interest rate (30–36%) and processing fee (7–12%) only after the loan has been disbursed</strong> — when it\'s too late to cancel without paying back the full amount. Many say the displayed rate at entry was much lower.',
+        quote: '"I was shown 13% interest before taking the loan. After proceeding, they charged 30% interest. They don\'t have a customer care number to talk with. I will legally file a case."'
+      },
+      {
+        title: 'App stops working around EMI due dates — users miss payments, CIBIL drops',
+        body: 'Reviews from multiple users describe a <strong>consistent pattern: the MoneyView app becomes inaccessible — login OTP stops arriving, the app hangs — specifically in the days around EMI due dates</strong>. Users who can\'t log in can\'t pay. The auto-debit may or may not fire. The result is a missed payment flag, and a CIBIL score drop — for a payment the user fully intended to make.',
+        quote: '"At the time of second EMI, auto-debit didn\'t work and app stopped working on 3 mobile phones and a laptop. I can\'t even log in to pay manually. My CIBIL score is now affected."'
+      },
+      {
+        title: 'NOC certificate downloads as a corrupted file — loan closure proof is inaccessible',
+        body: 'After fully repaying a loan, MoneyView generates a No Objection Certificate (NOC) — a critical document for future credit applications. <strong>Multiple users report the NOC download link opens a corrupted or empty file</strong>. Support emails a replacement — also corrupted. The loan is closed, but the user cannot prove it, which affects future credit applications.',
+        quote: '"I paid all the outstanding amount and got the NOC link. After downloading, the document doesn\'t open — file corrupted. Support sent me one via mail. Also the same."'
+      },
+    ],
+    insights: [
+      '<strong>Charging interest on a loan that hasn\'t been disbursed is a regulatory risk, not just a UX problem.</strong> Multiple reviews describe this exact sequence.',
+      'Auto-debit conflicting with manual payment — and taking weeks to refund — creates real financial hardship for users who are already cash-constrained enough to need a short-term loan.',
+      '<strong>The due-date login failure pattern is too consistent to be random.</strong> Whether it\'s a coincidence of load spikes or something else, users have noticed and named it.',
+      'Users who came to MoneyView for emergency money and left with a worse CIBIL score are the worst possible outcome — and they write the most damaging reviews.',
+      'A corrupted NOC means the user can\'t cleanly exit the financial relationship. This keeps the user legally and emotionally entangled with MoneyView even after full repayment.'
+    ]
+  },
+
+  Navi: {
+    label: 'Navi',
+    tagline: 'Loans, UPI, insurance, and digital gold app',
+    categories: ['Personal Loans', 'UPI', 'Insurance', 'Digital Gold'],
+    tags: [
+      { text: 'EMI Date Logout', cls: 'tag-red' },
+      { text: 'Bank Verification Dead-End', cls: 'tag-red' },
+      { text: 'False Eligibility', cls: 'tag-amber' },
+      { text: 'Mandatory Contacts Access', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'EMI Logout Pattern', cls: '' },
+      { text: 'Fake Offers', cls: '' },
+      { text: 'Contacts Forced', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'App consistently logs users out on EMI due dates — users find this suspicious',
+        body: 'The most damaging complaint about Navi is the specificity of its timing: <strong>the app logs out users, requires a 24-hour re-registration window, and renders itself inaccessible precisely around EMI due dates</strong>. Multiple users describe this happening across consecutive months. The pattern is so consistent that users are openly theorising the logout is intentional — to generate late payment fees.',
+        quote: '"Every month at the time of payment you will notice you\'ve been logged out. It takes 24hrs. I tried updating, even accessing their link. This is not the first time. They profit from late fees."'
+      },
+      {
+        title: 'Bank verification fails permanently after 4 attempts — loan locked, no alternative',
+        body: 'Navi\'s bank verification flow only allows a set number of tries. After that, <strong>users are permanently blocked from adding a bank account to their approved loan</strong>. The app offers no alternative path, no support option, and no workaround. Users with a sanctioned loan amount and no way to receive it are stuck for 30+ days.',
+        quote: '"Worst app ever. My loan was approved for ₹22,000. When I entered bank account details it shows bank verification failed. No other option. Totally disappointed."'
+      },
+      {
+        title: 'Pre-approved banners shown to users who are rejected the moment they apply',
+        body: 'Navi sends push notifications and in-app banners saying "100% chance of a top-up loan" or "Pre-approved ₹5 lakh offer." Users tap through, complete the application, and are immediately rejected with "Try after 30 days." <strong>Each click generates a hard inquiry on the user\'s CIBIL report</strong> — damaging the credit score of users who never got any money.',
+        quote: '"Always showing top-up loan, 100% chance to get new loan. When I click, message shows not eligible, try after 30 days. This affects our CIBIL score. Please stop such messages."'
+      },
+      {
+        title: 'Contacts access mandatory to use insurance — users call it data extraction',
+        body: 'Navi requires contact book access to access insurance policy features. Users who deny the permission <strong>lose access to their own insurance account</strong>. A user specifically reports that after granting contacts access they began receiving spam on a secondary email address — suggesting contact data was shared or leaked.',
+        quote: '"It is now MANDATORY to give the app access to your contacts or they won\'t allow you to access your insurance account. I started receiving spam. Someone\'s data was included in mine."'
+      },
+      {
+        title: 'UPI payments sent to wrong wallet — Mobikwik auto-selected over PhonePe or GPay',
+        body: 'When sending money to a phone number linked to multiple UPI apps, Navi\'s UPI appears to <strong>auto-route to a Mobikwik UPI ID associated with the same number</strong> — even when the user intended PhonePe or GPay. The money leaves, and the recipient doesn\'t receive it on their expected platform. Navi offers no UPI ID selector before sending.',
+        quote: '"I sent money to someone who only uses PhonePe and GPay, but it was wrongly routed to a Mobikwik UPI linked to the same number. No option to select the correct UPI ID. Serious flaw."'
+      },
+      {
+        title: 'Confirmed health check-up slots at partner centres don\'t exist when you arrive',
+        body: 'Navi offers free health check-ups as part of insurance, bookable in-app. Users arrive at listed partner centres to be <strong>refused service — the centre says the slot doesn\'t exist, or they\'re not a partner any more</strong>. This is a trust failure in a health context — stressful, wasted travel, and impossible to escalate quickly.',
+        quote: '"I went to a listed centre only to be refused service despite app confirmation — stressful and a waste of time. Navi should verify partners and ensure booked slots are honoured."'
+      },
+    ],
+    insights: [
+      '<strong>The EMI-date logout pattern is Navi\'s biggest reputational threat.</strong> If users believe it\'s intentional — whether or not it is — the brand becomes associated with predatory lending practices.',
+      'Pre-approved offers that trigger CIBIL hard inquiries for users who are immediately rejected represent both a UX failure and a potential regulatory exposure under IRDAI/RBI guidelines.',
+      'Mandatory contact access for insurance features — where contacts are completely irrelevant — is one of the clearest cases of over-permission in this entire set.',
+      '<strong>The first-loan experience is often praised; the second-loan experience is almost universally negative.</strong> Navi appears to optimise for first disbursement and deprioritise retention.',
+      'A payment app routing to the wrong UPI ID without allowing selection is a serious safety issue — not just inconvenient. Users who send large amounts to wrong wallets have very limited recourse.'
+    ]
+  },
+
+  POPUPI: {
+    label: 'POP UPI',
+    tagline: 'UPI payments + commerce with POPcoins rewards system',
+    categories: ['UPI Payments', 'E-Commerce', 'Rewards'],
+    tags: [
+      { text: 'Commerce Dark Patterns', cls: 'tag-red' },
+      { text: 'No Return Flow', cls: 'tag-red' },
+      { text: 'Cashback Decay', cls: 'tag-amber' },
+      { text: 'Card Data Security', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'No Returns', cls: '' },
+      { text: 'Cashback Scam', cls: '' },
+      { text: 'Card Risk', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Wrong products delivered, then returns blocked retroactively',
+        body: 'A major volume of POP UPI complaints follow this structure: <strong>user receives wrong, defective, or counterfeit product; files a return request; return is accepted by the system; and then silently rejected</strong> at pickup (delivery agent declines on quality check grounds, or claims address issue). The app then marks it as "non-returnable" retroactively. Users with documented proof — videos, photos, emails — describe exhausting weeks of circular support.',
+        quote: '"I received the wrong item. They refused the return. I showed them the box, the product, the label. They kept asking for the shipping label. After 2 weeks, I still have the wrong item."'
+      },
+      {
+        title: 'Cashback starts at ₹2–3 per transaction, decays to 10–30 paise within weeks',
+        body: 'Users who joined for the advertised "2% cashback on every payment" describe a bait-and-switch: <strong>first 2–3 transactions receive visible cashback, then the amount drops to single-digit paise</strong> — 10, 20, 30 paise on ₹300 payments. Users also can\'t withdraw until a minimum threshold is reached, and that threshold appears to increase after each withdrawal.',
+        quote: '"During the first 2-3 payments, you may get ₹2-3 cashback each time. After that, this app gives you 30 paise, 10 paise, 50 paise. And you can only redeem after reaching a certain amount that keeps increasing."'
+      },
+      {
+        title: 'POPcoins structurally cannot cover a meaningful portion of any product',
+        body: 'The "use POPcoins to buy products" promise in POP UPI\'s marketing hides the mechanic: <strong>users can only apply 20–40% of product price via coins, and a ₹49 "convenience fee" is charged on top</strong>. A ₹200 product reduces to ₹140 + coins — but with the convenience fee, the actual discount is ₹10–11. Products are also frequently priced above open-market prices.',
+        quote: '"A ₹200 perfume costs ₹140 + 60 pop coins, plus a ₹49 convenience fee, resulting in a mere ₹10-11 discount. The whole point of using pop coins to save money is defeated."'
+      },
+      {
+        title: 'User\'s card details potentially exposed via in-app browser',
+        body: 'A review from a user claims their card was used for multiple <strong>unauthorized international transactions of ~$3,000 worth of purchases</strong> within hours of using POP UPI for the first time — specifically via the in-app payment browser. The user had to block their card. The concern is that the in-app browser intercepts card inputs in a way native payment SDKs wouldn\'t allow.',
+        quote: '"After using my card for the first time in their website, I got multiple attempts to access my account on random international websites worth $3,000. They use an in-app browser for payment where they can easily keep your card details."'
+      },
+      {
+        title: 'Credit card applications rejected without reason — despite 800+ CIBIL scores',
+        body: 'POP UPI offers a credit card in partnership with Yes Bank. Users with strong credit profiles — CIBIL 800+, stable salaries — report completing the VKYC process fully and being <strong>rejected without any stated reason</strong>. Some users applied twice, completed verification both times, and were rejected both times. The app shows no error detail.',
+        quote: '"I applied twice for a POP Credit Card and completed the Yes Bank VKYC, but my application was rejected without any reason. My CIBIL score and salary are both strong."'
+      },
+      {
+        title: 'No invoice generated for purchases — warranty claims are impossible',
+        body: 'POP UPI does not generate or send invoices for product purchases. Users who receive defective items and want to claim a manufacturer warranty <strong>have no document to present to the brand</strong>. Requesting an invoice by email takes two weeks or never arrives. This makes POP UPI legally unusable for any warranted product.',
+        quote: '"I ordered a Bluetooth speaker. The product is not working properly. The app doesn\'t generate an invoice, which is essential for claiming the warranty. I\'ve been trying to contact support for over a week."'
+      },
+    ],
+    insights: [
+      '<strong>POP UPI is trying to run a commerce platform on the trust equity of a payment app.</strong> When commerce fails badly, it destroys UPI trust too — users stop using both.',
+      'The cashback decay pattern is one of the most sophisticated dark patterns in this dataset. Initial generosity converts users; reduction below meaningful value traps those who\'ve already invested time.',
+      '<strong>Operating a commerce platform without a functioning return policy in 2025 India is commercially untenable</strong> — Amazon, Meesho, Flipkart, and even WhatsApp have conditioned users to expect easy returns.',
+      'The in-app browser card data concern, if accurate, is a critical security vulnerability that could trigger RBI or NPCI action — not just a UX complaint.',
+      'The cashback system requiring a minimum withdrawal threshold that resets after every withdrawal is the canonical dark pattern of the category — and users are naming it precisely.'
+    ]
+  },
+
+  Paytm: {
+    label: 'Paytm',
+    tagline: 'Super app — payments, wallet, banking, commerce, travel',
+    categories: ['UPI', 'Wallet', 'Postpaid', 'Commerce', 'FASTag'],
+    tags: [
+      { text: 'Super App Bloat', cls: 'tag-red' },
+      { text: 'Payment Reliability', cls: 'tag-red' },
+      { text: 'Support Collapse', cls: 'tag-amber' },
+      { text: 'Data Control', cls: 'tag-blue' },
+    ],
+    tileCats: [
+      { text: 'App Bloat', cls: '' },
+      { text: 'Txn Failures', cls: '' },
+      { text: 'Postpaid Trap', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'The home screen is so cluttered with ads that users can\'t find basic features',
+        body: 'Paytm\'s home screen has been progressively loaded with promoted banners, in-app games, travel offers, and shopping tiles. Users describe <strong>hunting for "Pay" or "Recharge" through layers of promotional content</strong>. The app has reportedly grown to 313 MB including data and cache — takes 4–5 seconds to open — and users standing at billing counters say the delay has caused missed payments and embarrassment.',
+        quote: '"The UI bombards users with useless ads and distracting elements that make it impossible to find even the simplest features. You have no clue where to access the payment history."'
+      },
+      {
+        title: 'Paytm Postpaid charges late fees even when users pay on time — and hides the billing cycle',
+        body: 'Several users report <strong>Paytm Postpaid deliberately delays crediting repayments</strong>, then charges a late fee immediately after the credit arrives. Others miss payments because Postpaid sends no push notification (unlike regular credit cards which notify prominently), and the ₹0.58 minimum due can\'t be paid through the app itself. This creates a CIBIL exposure for ₹0.58.',
+        quote: '"The postpaid service delays crediting payment and charges late fee. Once the late fee is charged, they immediately credit the amount thereafter. Very deliberate."'
+      },
+      {
+        title: 'Refund given as "Gift Voucher" rather than cash — trapped inside the ecosystem',
+        body: 'When Paytm issues a refund for a failed transaction, a significant number of users report the refund landing as a <strong>Paytm Gift Voucher rather than in their bank account or wallet</strong>. The voucher can only be spent on Paytm Mall — not on bill payments, UPI transfers, or withdrawal. Users who don\'t shop on Paytm Mall cannot access their own refunded money.',
+        quote: '"Multiple payment failures — money deducted but not reaching merchant. When refunded, the amount is locked as Gift Voucher and I\'m unable to use it to make payments."'
+      },
+      {
+        title: 'FASTag purchased, never activated — ₹350 stuck, support cannot help',
+        body: 'Users who buy a FASTag through Paytm report the device <strong>never activating after weeks of follow-up</strong>. Tickets are marked "solved" without resolution. Phone support waits exceed 20 minutes. The ₹350 deposit is locked. At toll booths, the inactive FASTag means double-toll charges. Paytm support\'s only response is "we\'ve escalated" — indefinitely.',
+        quote: '"Bought my FASTag on 31-Jan-2024. Still unable to activate it. Called customer care to cancel but they can\'t because it\'s not active. My ₹350 is stuck. Worst experience ever."'
+      },
+      {
+        title: 'Cannot delink a credit card or close an account — no path to exit',
+        body: 'Users who want to <strong>remove a credit card from Paytm find no "remove card" option</strong>. Those who want to close their account face an IVR that loops without connecting, a chat bot that doesn\'t handle this case, and a deactivation request that disappears. Several users call this a deliberate retention tactic. The app calls back once, says nothing (background noise only), then sends an "unreachable" SMS.',
+        quote: '"Opening a Paytm account takes 5 minutes. Closing it takes more than a week. The request disappears. Paytm calls and doesn\'t say a word. Then says you were unreachable."'
+      },
+      {
+        title: 'App blocks entirely if certain third-party apps are installed',
+        body: 'Paytm detects apps like TeamViewer (remote desktop) and <strong>refuses to launch until they are uninstalled</strong>, citing security risks. For professionals who use remote access tools for work, this is a hard dealbreaker. Paytm offers no override, no warning, and no opt-in risk acknowledgment — just a hard block. Users who won\'t uninstall critical work tools cannot use Paytm.',
+        quote: '"Opening Paytm and it shows security risk because TeamViewer can record screens. Paytm will not start until it\'s uninstalled. I can\'t uninstall — I use it for work on multiple machines."'
+      },
+    ],
+    insights: [
+      '<strong>Paytm\'s "super app" strategy has hollowed out the core payment experience</strong> that built its user base. Long-time users who remember the simpler, faster early Paytm are its most vocal critics.',
+      'Post-RBI action on Paytm Payments Bank, wallet restrictions and KYC failures have made core features unavailable to many long-standing users — a structural trust problem beyond product UX.',
+      'The refund-as-gift-voucher mechanic is one of the most clearly customer-hostile patterns in this dataset. <strong>It converts a user\'s own money into a captive asset they didn\'t choose to create.</strong>',
+      'Constant UI redesigns don\'t just frustrate — they invalidate years of muscle memory and erode the "instant payment" value proposition at the exact moment it matters (at a checkout counter).',
+      '<strong>The FASTag activation failure has real-world financial consequences at toll booths</strong> — double charges, delays, queues. It\'s not abstract frustration.'
+    ]
+  },
+
+  PhonePe: {
+    label: 'PhonePe',
+    tagline: 'India\'s largest UPI app — payments, wallet, insurance',
+    categories: ['UPI', 'Wallet', 'Insurance', 'Investments'],
+    tags: [
+      { text: 'Wallet Lock-In', cls: 'tag-red' },
+      { text: 'Performance Crash', cls: 'tag-red' },
+      { text: 'Privacy Risk', cls: 'tag-amber' },
+      { text: 'Notification Fatigue', cls: 'tag-blue' },
+    ],
+    tileCats: [
+      { text: 'Wallet Trap', cls: '' },
+      { text: 'Name Visibility', cls: '' },
+      { text: 'Notif Spam', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Wallet money cannot be transferred back to bank — AutoTopUp doubles this trap',
+        body: 'PhonePe wallet does not allow users to reverse funds to their bank account. Users who load money into the wallet for a specific purchase that later fails are <strong>stuck — the money is inside PhonePe with no exit route</strong>. If AutoTopUp was enabled (easily triggered accidentally), it continues pulling from the bank whenever the wallet dips below a threshold. Users call this combination deliberately designed to trap money.',
+        quote: '"The wallet system is the worst. If you send money to your wallet you can\'t transfer it to your bank again. AutoTopUp means your money is automatically topped up and won\'t be transferred back."'
+      },
+      {
+        title: 'Full sender name visible to strangers in transaction history — women flag safety concerns',
+        body: 'When users make a payment to someone not in their contacts, <strong>their full legal name appears in the recipient\'s transaction history</strong>. For women making payments to strangers (autos, shops, delivery), this exposes their full name to anyone who looks. Multiple reviewers specifically name this as a personal safety issue. No privacy setting exists to hide or abbreviate the name.',
+        quote: '"I suggest the app should hide the sender\'s name for payments to unknown recipients. Currently, clicking on the transaction reveals the full name. This could enhance safety, especially for women."'
+      },
+      {
+        title: 'Notification spam pushed users to "deep sleep" the app — which also kills payment alerts',
+        body: 'PhonePe sends relentless promotional push notifications — recharge reminders, scratch card offers, game promotions, third-party ads. Users respond by putting the app in deep sleep or restricting background activity. <strong>This also blocks payment success/failure notifications and balance alerts</strong> — making the core banking utility unreliable. PhonePe is inadvertently training users to disengage.',
+        quote: '"I\'ve been forced to put the app in deep sleep to avoid the barrage of push notifications affecting my battery. Besides this issue, the app is poorly designed overall."'
+      },
+      {
+        title: 'Performance collapse after recent updates — app hangs for minutes on basic actions',
+        body: 'Consistent across the review period: after a major version update, <strong>PhonePe takes 30–60 seconds to load balances, hangs during payment PIN entry, and crashes or returns to the home screen mid-transaction</strong>. Users who had used PhonePe daily for years describe a sudden shift. The app was visually redesigned — and the redesign introduced severe instability.',
+        quote: '"Since last month I cannot check account balance — every time a bug shows \'technical error\'. I cannot send money to anyone. From bank side, I got the debit message. Still showing processing. I can\'t trust it."'
+      },
+      {
+        title: 'Non-existent escalation for stuck payments — chatbot closes tickets without resolution',
+        body: 'A payment stuck for 3+ months, ticket raised, chatbot provides scripted "wait 48 hours" response, 48 hours later ticket is marked resolved, payment still not received. <strong>Users describe the support loop clearly</strong>: every contact restarts the 48-hour clock without any actual investigation. The IVR number is often quoted but never connects to a human.',
+        quote: '"It\'s been 3 months since I tried to pay my university fee through PhonePe. Money debited but didn\'t credit to receiver. Two months since I registered a complaint. Still no updates."'
+      },
+      {
+        title: 'Gift card issued, wrong redemption code given — no resolution ever',
+        body: 'Users who buy gift cards (BookMyShow, brand vouchers) through PhonePe report receiving <strong>wrong or already-used codes</strong>. Support acknowledges the issue and gives new estimated dates — which pass without the replacement arriving. Users who bought cards as gifts are left with an unusable product and a support team that only delays.',
+        quote: '"Never ever buy gift cards from PhonePe. I bought one but couldn\'t redeem because they gave wrong information. The customer service team keeps giving new dates, but no resolution."'
+      },
+    ],
+    insights: [
+      '<strong>The wallet-to-bank block, combined with AutoTopUp, means PhonePe can accumulate user money that has no path back to the user.</strong> This is perceived as a deliberate design choice, and the reviews reflect that.',
+      'The sender name visibility issue is a concrete safety problem in a country where gender-based harassment is a documented concern. <strong>A simple privacy toggle would resolve it — its absence is notable.</strong>',
+      'PhonePe is the dominant UPI app in India — which means its reliability failures are experienced by the largest number of users. At scale, even a 5% payment failure rate is enormous.',
+      'Notification spam causing users to deep-sleep the app is a self-defeating strategy. <strong>PhonePe is training its own users to disengage from the product that is its entire business.</strong>',
+      'The post-update performance regression follows the same pattern as Google Pay — a major UI overhaul that destabilised the underlying performance. Users notice and remember the before/after.'
+    ]
+  },
+
+  Slice: {
+    label: 'Slice',
+    tagline: 'Credit card and buy-now-pay-later for millennials',
+    categories: ['Credit Card', 'BNPL', 'UPI'],
+    tags: [
+      { text: 'Core Feature Removed', cls: 'tag-red' },
+      { text: 'Waitlist Exploitation', cls: 'tag-red' },
+      { text: 'CIBIL Damage', cls: 'tag-amber' },
+      { text: 'DPDPA Risk', cls: 'tag-blue' },
+    ],
+    tileCats: [
+      { text: 'Feature Bait-Switch', cls: '' },
+      { text: '5yr Waitlist', cls: '' },
+      { text: 'Account Lock', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: 'Slice removed its core feature — 3-month interest-free instalment — without notice',
+        body: 'Slice was built on one promise: split your credit card bill into 3 equal parts with no interest. Users who chose Slice over traditional cards specifically for this feature woke up to find <strong>the 2nd and 3rd month EMIs now carry interest charges</strong>, applied retroactively. No advance notice, no opt-out, no grandfathering for existing users. The product that users signed up for no longer exists.',
+        quote: '"The whole purpose of this card was to slice our bills into 3 parts without extra interest. With this feature gone, I see no difference between this and a regular credit card — at higher rates."'
+      },
+      {
+        title: 'Users stuck on a waitlist for 1–5 years, with credit checks running anyway',
+        body: 'Thousands of users applied for Slice and were placed on a "waitlist" — a status that shows no position, no timeline, and no updates. <strong>Some users have been on the waitlist for over 5 years.</strong> The deeper concern: Slice appears to be running hard credit inquiries (which damage CIBIL scores) at the time of application, even for waitlisted users who never get a card.',
+        quote: '"I signed up for Slice in 2019 and it\'s 2024. Still on waitlist, besides having a good credit score. I recommend people to close their accounts if showing Waitlisted — they\'re holding your data."'
+      },
+      {
+        title: 'Payment system failures during repayment → late fees → CIBIL damage',
+        body: 'When users can\'t repay through the Slice app (transaction errors, app crashes around due dates), they\'re unable to use third-party UPI apps to pay either — Slice only accepts payment through its own app. <strong>Missed repayments are marked on credit reports</strong> within days. Users describe trying every UPI ID Slice has, raising tickets that take 48+ hours, and still getting penalised.',
+        quote: '"I was trying to make the repayment for 5 days and it\'s failing. Raised 2 tickets, no reply. Tried to call customer care, not connecting. Late payment can decrease the CIBIL score."'
+      },
+      {
+        title: 'Card shipped without consent immediately after sign-up — impossible to return',
+        body: 'Several users describe signing up on Slice to evaluate the product, <strong>and receiving a physical credit card at their address before they agreed to activate it</strong>. Stopping the delivery is impossible. Returning the unactivated card requires email support that doesn\'t respond. No account deletion option exists. Users find themselves with a credit account they never wanted.',
+        quote: '"I downloaded the app to check it out, not to be forced to get a credit card without consent. I have tried to return the shipment — hasn\'t worked. No option to cancel my card permanently."'
+      },
+      {
+        title: 'No option to close the account — potential DPDPA violation',
+        body: 'Slice does not provide an in-app account closure option. When users email to request deletion, they receive automated acknowledgements followed by silence. Some users have been pursuing closure for 6+ months. <strong>Under India\'s Digital Personal Data Protection Act (DPDPA), the right to data erasure is a legal entitlement</strong> — and Slice\'s inability to process closure requests may be non-compliant.',
+        quote: '"They were okayish in the past. Now they are just frauds. Have been trying to close it for a month. They don\'t close even after multiple emails. I am opening a case with RBI."'
+      },
+      {
+        title: 'Card randomly blocked for KYC reasons with no warning, no timeline, no alternative',
+        body: 'Active users with perfect repayment histories report their Slice card being <strong>blocked without notification</strong>, with a message that says "KYC issue" — but no explanation of what\'s wrong or how to fix it. Support tells users to "wait" indefinitely. Users who had relied on the Slice card as their primary credit line are left without credit and unable to make purchases they had planned.',
+        quote: '"They just blocked the card out of the blue because of some \'KYC\' issue from their end. I\'ve never missed a single due date. I called multiple times. Customer service has no idea of the reason."'
+      },
+    ],
+    insights: [
+      '<strong>Removing the core feature post-sign-up is a fundamental breach of product trust</strong> — and it converts users who were evangelists (they joined early because they believed in the concept) into the most vocal detractors.',
+      'A 5-year waitlist where the product has changed fundamentally means waitlisted users are waiting for something that no longer exists — and Slice is still holding their data and credit inquiry history.',
+      'Users who can\'t repay and suffer CIBIL damage despite having the money and the intent — because the app stopped working — represent both a regulatory risk and an ethical failure.',
+      '<strong>The DPDPA account closure issue is the most legally exposed problem in this entire dataset.</strong> It is a specific statutory right, and the current lack of closure mechanism is a named violation.',
+      'Shipping a card without explicit activation consent — and making it impossible to return — is a dark pattern for user acquisition at the cost of user trust.'
+    ]
+  },
+
+  SuperMoney: {
+    label: 'SuperMoney',
+    tagline: 'UPI + credit card from Flipkart with cashback rewards',
+    categories: ['UPI Payments', 'SuperCard', 'FD-backed Credit'],
+    tags: [
+      { text: 'Phantom Offers', cls: 'tag-red' },
+      { text: 'Double Payment Trap', cls: 'tag-red' },
+      { text: 'FD Money Lock', cls: 'tag-amber' },
+      { text: 'Security Concern', cls: 'tag-amber' },
+    ],
+    tileCats: [
+      { text: 'Phantom Deals', cls: '' },
+      { text: 'FD Trap', cls: '' },
+      { text: 'Cashback Decay', cls: 'amber' },
+    ],
+    pains: [
+      {
+        title: '50% off deals sell out in milliseconds — users believe they don\'t exist',
+        body: 'SuperMoney advertises prominent 50% discount deals on specific products, displayed in the app at a set time (e.g. 12 noon). <strong>Users who open the app at exactly 12:00:05 are told the deal is "sold out."</strong> This happens every single day, for every user, without exception. Users now believe the deals are phantom — shown to drive app opens and payment behaviour, but never actually claimable.',
+        quote: '"They advertise 50% discount at 12 noon. I\'ve been trying for two days. Even when I made payment exactly at 12:00:05, it showed Sorry, you just missed. Highly disappointing and misleading."'
+      },
+      {
+        title: 'Pending transaction completes 1–2 days later — after user already paid twice',
+        body: 'The transaction failure-then-completion lag is particularly dangerous in SuperMoney because <strong>users see a "failed" status and re-pay</strong>. Then 1–2 days later, the original transaction completes silently — resulting in a double payment to the merchant. The merchant often doesn\'t proactively flag the overpayment, and SuperMoney\'s support is too slow to intercept.',
+        quote: '"Transaction processing is extremely slow and frequently ends in error, forcing us to pay the merchant again. Later, the original transaction completes, resulting in double payment. The money we lose exceeds any cashback earned."'
+      },
+      {
+        title: 'FD deposited to get a credit card — KYC fails mid-flow, FD money trapped',
+        body: 'SuperMoney\'s credit card requires a Fixed Deposit as collateral. Users deposit the FD, begin KYC, and the process fails at a step — selfie capture, bank linking, Aadhaar verification. <strong>The app cannot be restarted from the failed step.</strong> The FD money is now locked inside SuperMoney with no card issued and no refund path. Support gives no timeline and stops responding.',
+        quote: '"I made an FD of ₹2000 hoping to get a credit card, but couldn\'t complete KYC. Not getting the card is one thing, but after 6 days I still haven\'t received my ₹2000 refund."'
+      },
+      {
+        title: 'Cashback only works on Airtel SIMs and first transactions — undisclosed restrictions',
+        body: 'SuperMoney advertises cashback on recharges and UPI payments. Users who are not on Airtel, or who have completed their "first transaction," find <strong>cashback disappears entirely</strong>. The restriction to Airtel SIMs is buried in terms and conditions. Non-Airtel users effectively have a cashback product that doesn\'t work for them — but they don\'t know until after sign-up.',
+        quote: '"Most recharges don\'t have cashback or discounts, and most are only on Airtel SIMs. In some cases the cashback option is turned off completely. They do not give 5% cashback even on scan and pay."'
+      },
+      {
+        title: 'App flags itself as having a trojan after an update — users screenshot and post',
+        body: 'After a specific app update, a subset of users report their antivirus software flagging the SuperMoney APK as containing <strong>"Android:Evo-gen [Trj]" — a trojan designation</strong>. Screenshots of this alert began circulating on reviews. SuperMoney has not publicly addressed it. Whether the detection is a false positive or real, the public perception damage is severe.',
+        quote: '"When I updated the app today, it showed: Risk level: High, Risk name: Android:Evo-gen [Trj]. The virus is a trojan providing unauthorized remote access. I immediately uninstalled."'
+      },
+      {
+        title: 'App disables credit card payment option at merchant scan — then re-enables after delay',
+        body: 'When scanning a merchant QR, the SuperMoney app <strong>briefly hides the credit card payment option</strong>, showing only UPI/bank transfer — which earns lower cashback. After waiting 30–60 seconds, the credit card option appears again. Users who don\'t wait use the bank transfer route and earn less. Some users believe this is intentional: <strong>the app saves cashback by routing users away from high-cashback methods</strong>.',
+        quote: '"The app disables the credit card payment option where maximum cashback is earned when you try to pay at a merchant. If you wait, it gets enabled automatically. The app saves giving extra cashback."'
+      },
+    ],
+    insights: [
+      '<strong>Phantom offers that are never claimable are the fastest way to destroy brand trust</strong> — because users share the experience socially, and "SuperMoney deals are fake" becomes the narrative.',
+      'The FD-to-credit-card flow traps real money at a critical onboarding step. <strong>This is not just frustrating — it creates financial distress</strong> for users who deposited money they needed.',
+      'The trojan detection alert — even if a false positive — is a catastrophic reputational event in the fintech space. Users screenshot and share. SuperMoney\'s silence amplified the concern.',
+      'The credit card option delay at merchant QR is subtle but noticed by power users, who call it out precisely. <strong>If it is intentional, it\'s a dark pattern that targets the app\'s most loyal users.</strong>',
+      'SuperMoney benefits from Flipkart\'s brand — but its review trajectory shows rapid erosion from a promising start, following the same cashback bait-and-switch pattern as POP UPI and PhonePe.'
+    ]
+  }
+};
+
+// ── BUILD OVERVIEW GRID ──
+function buildGrid() {
+  const grid = document.getElementById('app-grid');
+  Object.entries(APPS).forEach(([key, d]) => {
+    const tile = document.createElement('div');
+    tile.className = 'app-tile';
+    tile.id = `tile-${key}`;
+    tile.onclick = () => showView(key);
+    tile.innerHTML = `
+      <div class="app-tile-name">${d.label}</div>
+      <div class="app-tile-cats">
+        ${d.tileCats.map(c => `<span class="cat-pill ${c.cls}">${c.text}</span>`).join('')}
+      </div>
+      <div class="tile-active-bar"></div>
+    `;
+    grid.appendChild(tile);
+  });
+}
+
+// ── BUILD DETAIL PANELS ──
+function buildPanels() {
+  const container = document.getElementById('app-panels');
+  Object.entries(APPS).forEach(([key, d]) => {
+    const panel = document.createElement('div');
+    panel.className = 'detail-panel';
+    panel.id = `view-${key}`;
+
+    const tagsHtml = d.tags.map(t => `<span class="tag ${t.cls}">${t.text}</span>`).join('');
+
+    const painsHtml = d.pains.map((p, i) => `
+      <li class="pain-item">
+        <div class="pain-idx">${String(i+1).padStart(2,'0')}</div>
+        <div class="pain-content">
+          <div class="pain-title">${p.title}</div>
+          <div class="pain-desc">${p.body}</div>
+          ${p.quote ? `<div class="pain-quote">${p.quote}</div>` : ''}
+        </div>
+      </li>
+    `).join('');
+
+    const insightsHtml = d.insights.map(ins => `<div class="insight-card">${ins}</div>`).join('');
+
+    panel.innerHTML = `
+      <div class="app-header-row">
+        <div class="app-header-left">
+          <h2>${d.label}</h2>
+          <p>${d.tagline}</p>
+          <div class="app-category-tags">${tagsHtml}</div>
+        </div>
+      </div>
+
+      <div class="section-label">Specific Pain Points — from actual reviews</div>
+      <ul class="pain-list">${painsHtml}</ul>
+
+      <div class="section-label">Strategic Insights</div>
+      <div class="insights-grid">${insightsHtml}</div>
+    `;
+
+    container.appendChild(panel);
+  });
+}
+
+// ── NAV / VIEW SWITCHING ──
+function showView(key) {
+  // Nav buttons
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick') === `showView('${key}')`) b.classList.add('active');
+  });
+
+  // Tiles
+  document.querySelectorAll('.app-tile').forEach(t => t.classList.remove('active'));
+  if (key !== 'overview') {
+    const tile = document.getElementById(`tile-${key}`);
+    if (tile) tile.classList.add('active');
+  }
+
+  // Panels
+  document.getElementById('view-overview').style.display = key === 'overview' ? 'block' : 'none';
+  document.querySelectorAll('.detail-panel').forEach(p => p.style.display = 'none');
+  if (key !== 'overview') {
+    const panel = document.getElementById(`view-${key}`);
+    if (panel) panel.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ── INIT ──
+buildGrid();
+buildPanels();
+showView('overview');
+</script>
+</body>
+</html>
